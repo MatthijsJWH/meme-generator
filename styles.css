@@ -1,0 +1,171 @@
+/* ================================
+   Base styles and neutral palette
+   ================================ */
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ================================
+   Header
+   ================================ */
+header {
+  padding: 24px clamp(16px, 4vw, 40px);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+}
+
+/* ================================
+   Layout: main area
+   ================================ */
+main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 24px clamp(16px, 4vw, 40px);
+}
+
+@media (min-width: 900px) {
+  main {
+    grid-template-columns: 320px 1fr;
+    align-items: start;
+  }
+}
+
+/* ================================
+   Card-style panels
+   ================================ */
+aside,
+main > section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+aside h2,
+main > section h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+/* ================================
+   Control panel styling
+   ================================ */
+aside section {
+  margin-top: 20px;
+}
+
+aside section h3 {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+input,
+select,
+button {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+}
+
+input,
+select {
+  margin-bottom: 14px;
+}
+
+/* Buttons: clear hover/focus states for UX */
+button {
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.05s ease;
+}
+
+button:hover {
+  background: var(--accent-hover);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* Disabled buttons feel inactive and non-clickable */
+button:disabled {
+  cursor: not-allowed;
+  background: #cbd5e1;
+  color: #f8fafc;
+}
+
+/* Help text for guidance and clarity */
+.help-text {
+  margin: -6px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ================================
+   Preview area
+   ================================ */
+main > section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  border: 2px dashed var(--border);
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+/* ================================
+   Accessibility
+   ================================ */
+:focus-visible {
+  outline: 3px solid rgba(59, 130, 246, 0.5);
+  outline-offset: 2px;
+}
